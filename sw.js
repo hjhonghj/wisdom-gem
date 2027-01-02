@@ -1,5 +1,5 @@
 // 화면 파일만 기기에 보관합니다. 아이들 기록은 여기에 저장하지 않습니다.
-const VERSION='board-459c540c31',DICTIONARY='board-dictionary-1';
+const VERSION='board-1e9e357c48',DICTIONARY='board-dictionary-1';
 const FILES=['./','index.html','config.js','manifest.json','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('board-')&&k!==VERSION&&k!==DICTIONARY).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
